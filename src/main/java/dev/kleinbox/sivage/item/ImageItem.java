@@ -32,6 +32,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -775,7 +776,7 @@ public class ImageItem {
         ItemStack refund = request.consumed.copy();
         request.player.getInventory().add(refund);
         if (!refund.isEmpty())
-            request.player.drop(refund, true, false);
+            request.player.drop(refund, true, Prediction.PREDICTED);
     }
 
     public static void onPlayerDisconnect(ServerPlayer player) {

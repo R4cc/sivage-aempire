@@ -7,7 +7,7 @@ use std::{mem, ptr, slice};
 const RESULT_INVALID_IMAGE: u64 = 0;
 const RESULT_TOO_LARGE: u64 = 1;
 
-#[unsafe(no_mangle)]
+#[cfg_attr(target_arch = "wasm32", unsafe(no_mangle))]
 pub extern "C" fn alloc(len: u32) -> u32 {
     let mut bytes = vec![0u8; len as usize].into_boxed_slice();
     let data = bytes.as_mut_ptr() as u32;
@@ -15,7 +15,7 @@ pub extern "C" fn alloc(len: u32) -> u32 {
     data
 }
 
-#[unsafe(no_mangle)]
+#[cfg_attr(target_arch = "wasm32", unsafe(no_mangle))]
 pub extern "C" fn free(ptr: u32, len: u32) {
     unsafe {
         let slice = ptr::slice_from_raw_parts_mut(ptr as *mut u8, len as usize);
@@ -36,7 +36,7 @@ pub extern "C" fn free(ptr: u32, len: u32) {
 ///
 /// `ptr` and `len` must point to a valid and pre-allocated part of the memory.
 /// Otherwise, undefined behaviour will occur.
-#[unsafe(no_mangle)]
+#[cfg_attr(target_arch = "wasm32", unsafe(no_mangle))]
 pub extern "C" fn get_map_art(
     ptr: u32,
     len: u32,

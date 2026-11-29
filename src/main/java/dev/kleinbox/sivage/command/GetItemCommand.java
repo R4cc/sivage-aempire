@@ -7,6 +7,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Collection;
@@ -18,7 +19,7 @@ public class GetItemCommand {
         ItemStack stack = ImageItem.getDefaultConsumable(context.getSource().getLevel());
         player.getInventory().add(stack);
         if (!stack.isEmpty())
-            player.drop(stack, true, false);
+            player.drop(stack, true, Prediction.PREDICTED);
 
         context.getSource().sendSuccess(
                 () -> Component.translatableWithFallback("sivage.chat.item.single", "Gave Custom Image item."),
@@ -35,7 +36,7 @@ public class GetItemCommand {
             ItemStack stack = ImageItem.getDefaultConsumable(context.getSource().getLevel());
             player.getInventory().add(stack);
             if (!stack.isEmpty())
-                player.drop(stack, true, false);
+                player.drop(stack, true, Prediction.PREDICTED);
         }
 
         context.getSource().sendSuccess(
