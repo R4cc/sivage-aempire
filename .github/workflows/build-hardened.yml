@@ -109,6 +109,8 @@ jobs:
         run: |
           gh release create "${{ needs.build.outputs.tag }}" \
             "dist/sivage-aempire-${{ needs.build.outputs.version }}.jar" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
             --title "sivage-aempire ${{ needs.build.outputs.version }}" \
             --notes "Automated main snapshot for commit ${{ github.sha }}" \
             --prerelease
